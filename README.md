@@ -1,185 +1,321 @@
-#### Asistente inteligente para el análisis de sentimientos y la optimización de la experiencia del cliente
+## BBVA Neto: análisis de sentimiento para BBVA. 
 
-**Proyecto Fase III | Gestión de Proyectos de Inteligencia Artificial**
-**Institución:** Universidad Tecmilenio
-**Tecnologías:** Python · RoBERTuito · Hugging Face · PyTorch · MLflow · Pytest · Google Colab · GitHub
-**Caso de uso:** Customer Experience (CX) en el sector financiero.
-**Estado del proyecto:** Prueba de concepto funcional de inteligencia artificial con prácticas de MLOps. 
+* Alumno: Daniel Roa Acosta 
+* Escuela: Tecmilenio
+* Máster en Inteligencia Artificial
+* Fase III: Implementación de Inteligencia Artificial.
 
-#### 1. Resumen ejecutivo
+________________________________________________________________________________________________________________________________________________
 
-El presente proyecto tiene como objetivo desarrollar una solución de inteligencia artificial capaz de transformar los comentarios obtenidos mediante encuestas de servicio en información estratégica para mejorar la experiencia del cliente en el sector financiero, utilizando a BBVA como contexto de un caso de estudio académico. 
+## Resumen ejecutivo 
 
-La solución emplea técnicas de procesamiento de lenguaje natural (NLP) mediante **RoBERTuito**, un modelo de lenguaje especializado en español que permite clasificar los comentarios de los clientes en sentimientos positivos, negativos y neutrales. 
+Este proyecto utiliza inteligencia artificial para analizar los comentarios de clientes sobre los servicios bancarios de clientes de BBVA, identificar palancas detractoras y promotoras con el objetivo de mejorar la experiencia de los clientes.
 
-La propuesta incorpora prácticas de *Machine Learning Operations* (MLOps), incluyendo el registro y versionado de modelos mediante **MLflow**, pruebas automatizadas, monitoreo de inferencias, métricas operacionales y generación de recomendaciones de negocio. 
+La solución busca transformar las opiniones de los clientes en información útil para la toma de decisiones.
 
-Durante la experimentación se procesaron **200 comentarios sintéticos**, obteniendo los siguientes resultados: 
+__________________________________________________________________________________________________________________________________________________
 
-IndicadorResultado
-**Comentarios procesados**
-200
-**Comentarios negativos identificados**
-93
-**Tasa de sentimiento negativo**
-46.50%
-**Confianza promedio del modelo**
-92.13%
-**Versión registrada del modelo**
-1
+## Estructura del modelo 
 
-Estos resultados permiten demostrar la viabilidad de utilizar inteligencia artificial para identificar oportunidades de mejora, priorizar recursos y facilitar la toma de decisiones basada en datos. 
+```BBVA Neto
 
-La solución establece las bases para evolucionar hacia una plataforma empresarial escalable, automatizada, sostenible y alineada con los principios de inteligencia artificial responsable. 
+├── Instalación de dependencias
+├── Importación de librerías
+├── Preparación de datos
+│   ├── Generación de datos sintéticos
+│   └── Exportación del dataset CSV
+│
+├── Implementación del modelo
+│   ├── Carga de RoBERTuito
+│   ├── SentimentModelWrapper
+│   ├── Registro del modelo en MLflow
+│   ├── Versionado del modelo
+│   └── Inferencia de sentimientos
+│
+├── Pruebas automatizadas
+│   ├── Integridad de datos
+│   ├── Validación de inferencia
+│   ├── Configuración de GitHub Actions
+│   └── Generación de requirements.txt
+│
+├── Evaluación de calidad
+│   ├── Accuracy
+│   ├── Precision
+│   ├── Recall
+│   └── F1-Score
+│
+├── Benchmark de rendimiento
+│   ├── Inferencia secuencial
+│   ├── Inferencia por lotes
+│   └── Comparación de latencia
+│
+├── Monitoreo y auditoría
+│   ├── Simulación de nuevos comentarios
+│   ├── Identificación de detractores
+│   └── Generación de alertas
+│
+├── Mejora continua
+│   ├── Motor de reglas de negocio
+│   └── Acciones correctivas simuladas
+│
+├── Monitoreo avanzado
+│   ├── Métricas operativas
+│   ├── Registro de métricas en MLflow
+│   └── Propuestas de mejora
+│
+└── Auditoría de sesgos
+    ├── Extracción de sucursales
+    ├── Cálculo de tasas de negatividad
+    └── Evaluación del ratio de disparidad
+```
+_________________________________________________________________________________________________________________________________________________
 
-#### 2. Problema y oportunidad de negocio
+## 1. Arquitectura utilizada 
 
-#### 2.1. Contexto del problema
+El repositorio utilizado para este proyecto considera una solución de clasificación de sentimientos en español que combina procesamiento de lenguaje natural, servicios web y tokenización.
 
-Las instituciones financieras reciben continuamente comentarios de sus clientes a través de encuestas de satisfacción, aplicaciones móviles, sucursales y otros canales de atención. 
+Los componentes principales de los que se compone son: 
 
-El análisis manual de esta información presenta diferentes desafíos: 
+| Capa | Tecnología | Función actual |
+| :--- | :--- | :--- |
+| **Infraestructura** | Google Colab | Entorno centralizado de ejecución. |
+| **Datos** | CSV, Pandas y NumPy | Generación, almacenamiento y procesamiento de datos sintéticos. |
+| **Inteligencia artificial** | RoBERTuito, Hugging Face Transformers y PyTorch | Clasificación de sentimientos en español. |
+| **Gestión del modelo** | MLflow | Registro, versionado y trazabilidad del modelo. |
+| **Inferencia** | MLflow PyFunc | Procesamiento de comentarios individuales y por lotes. |
+| **Evaluación** | Scikit-learn | Medición del rendimiento del clasificador. |
+| **Integración continua** | GitHub Actions y Pytest | Configuración de pruebas automatizadas. |
+| **Observabilidad** | MLflow y Python | Monitoreo de métricas operativas y auditoría. |
+| **Gobernanza** | Python y Pandas | Análisis de disparidad por sucursal. |
+| **Lógica de negocio** | Reglas en Python | Generación de alertas y recomendaciones. |
 
-* Elevado volumen de información no estructurada.
-* Dependencia de procesos manuales de clasificación.
-* Demoras en la identificación de problemas recurrentes.
-* Dificultad para priorizar incidencias.
-* Limitaciones para escalar los procesos de análisis.
-* Riesgo de introducir criterios subjetivos en la interpretación de comentarios.
-* Dificultad para transformar la retroalimentación en acciones de negocio.
+__________________________________________________________________________________________________________________________________________________
 
-Estas limitaciones pueden afectar la capacidad de respuesta de las organizaciones y, potencialmente, sus indicadores de satisfacción, fidelización y recomendación. 
+### Requerimientos e instalación 
 
-#### 2.2. Oportunidad de negocio
+| Componente | Requerimiento |
+| :--- | :--- |
+| **Lenguaje de programación** | Python 3.10 (versión configurada en CI) |
+| **Entorno de ejecución** | Google Colab o Jupyter Notebook |
+| **Gestor de dependencias** | `pip` |
+| **Procesamiento** | CPU o GPU |
+| **Gestión de modelos** | MLflow |
+| **Control de versiones** | Git y GitHub |
+| **Integración continua** | GitHub Actions |
 
-La inteligencia artificial representa una oportunidad para automatizar la interpretación de comentarios, identificar tendencias de insatisfacción y generar información accionable para los equipos responsables de mejorar la experiencia del cliente. 
+__________________________________________________________________________________________________________________________________________________
 
-El proyecto considera las siguientes palancas de servicio: 
+### Dependencias 
 
-PalancaDescripción
-****Servicio al cliente****
-Calidad de la atención proporcionada.
-****Tiempo de espera****
-Demoras durante la prestación del servicio.
-****Cajeros automáticos****
-Disponibilidad y funcionamiento de los cajeros.
-****Aplicación móvil****
-Experiencia de uso de los canales digitales.
-****Otros****
-Retroalimentación relacionada con trámites y servicios adicionales.
-
-**Nota:** Las palancas se encuentran previamente etiquetadas en el conjunto de datos. El modelo identifica el sentimiento asociado con cada comentario, permitiendo consolidar y priorizar las categorías con mayor incidencia negativa. 
-
-#### 2.3. Propuesta de valor
-
-Transformar información textual no estructurada en indicadores y recomendaciones que permitan pasar de un enfoque reactivo de atención al cliente hacia un modelo de gestión preventiva, basado en datos y orientado a la mejora continua. 
-
-#### 3. Objetivos de la solución
-
-#### 3.1. Objetivo general
-
-Desarrollar una solución de inteligencia artificial basada en procesamiento de lenguaje natural y prácticas de MLOps que permita clasificar los sentimientos expresados en encuestas de servicio, identificar palancas críticas de insatisfacción y generar recomendaciones estratégicas para mejorar la experiencia del cliente. 
-
-#### 3.2. Objetivos específicos
-
-* Automatizar la clasificación de sentimientos en comentarios escritos en español.
-* Identificar comentarios positivos, negativos y neutrales.
-* Implementar un pipeline de inferencia basado en RoBERTuito.
-* Gestionar el ciclo de vida y versionado del modelo mediante MLflow.
-* Incorporar pruebas automatizadas para validar la integridad de los datos y el funcionamiento del modelo.
-* Establecer métricas de monitoreo y mecanismos de trazabilidad.
-* Identificar las principales palancas de insatisfacción.
-* Generar recomendaciones correctivas basadas en los resultados.
-* Establecer las bases para la integración continua y el despliegue de la solución.
-* Promover una evolución tecnológica alineada con los principios de *Responsible AI* y eficiencia operativa.
-
-#### 3.3. Alcance
-
-El alcance de esta fase comprende el desarrollo de una prueba de concepto utilizando datos sintéticos, un modelo preentrenado y componentes de gestión del ciclo de vida de inteligencia artificial. 
-
-La integración con sistemas bancarios reales, el procesamiento de información personal de clientes y el despliegue productivo forman parte de una posible evolución posterior. 
-
-#### 4. Arquitectura tecnológica
-
-#### 4.1. Componentes tecnológicos
-
-La arquitectura integra herramientas de procesamiento de lenguaje natural, gestión del ciclo de vida de modelos, validación de software y análisis de datos. 
-
-TecnologíaFunción
-****Python****
-Lenguaje principal de desarrollo.
-****RoBERTuito****
-Clasificación de sentimientos en español.
-****Hugging Face Transformers****
-Carga y utilización del modelo preentrenado.
-****PyTorch****
-Motor de procesamiento e inferencia.
-****Pandas****
-Manipulación y análisis de datos.
-****MLflow****
-Registro, versionado y trazabilidad del modelo y sus métricas.
-****Pytest****
-Validación automatizada de datos e inferencias.
-****Google Colab****
-Entorno de desarrollo y experimentación.
-****GitHub****
-Gestión y versionado del código fuente.
-****GitHub Actions****
-Tecnología propuesta para la integración continua.
-
-#### 4.2. Arquitectura lógica
-
-El flujo de información se organiza en las siguientes capas: 
-
-Mostrar el código
-
-Ocultar código
-
-Descargar diagrama en formato SVG
-
-ASCII
-
-[ Capa de datos ]
-  Generación e ingesta de comentarios sintéticos con etiquetas de sentimiento y palancas de servicio.
-        │
-        ▼
-[ Capa de inteligencia artificial ]
-  Procesamiento de lenguaje natural y clasificación mediante RoBERTuito.
-        │
-        ▼
-[ Capa MLOps ]
-  Registro, versionado y recuperación del modelo mediante MLflow, con validaciones automatizadas mediante Pytest.
-        │
-        ▼
-[ Capa de inferencia ]
-  Procesamiento de comentarios y generación de etiquetas de sentimiento y puntuaciones de confianza.
-        │
-        ▼
-[ Capa de monitoreo y auditoría ]
-  Consolidación de métricas operacionales, identificación de comentarios negativos y distribución de incidencias por palanca.
-        │
-        ▼
-[ Capa de inteligencia de negocio ]
-  Priorización de oportunidades de mejora y generación de recomendaciones correctivas.
-
+| Librería | Función dentro del proyecto |
+| :--- | :--- |
+| **transformers** | Carga del modelo RoBERTuito, tokenización e inferencia de sentimientos. |
+| **torch** | Motor de procesamiento y ejecución del modelo de inteligencia artificial en CPU o GPU. |
+| **mlflow** | Gestión de experimentos, registro, versionado y monitoreo del modelo. |
+| **pandas** | Manipulación, transformación y almacenamiento de datos. |
+| **numpy** | Operaciones numéricas, estadísticas y cálculo de latencia. |
+| **scikit-learn** | Evaluación del modelo mediante Accuracy, Precision, Recall y F1-Score. |
+| **datasets** | Gestión de conjuntos de datos de Hugging Face; instalada, pero sin uso directo en el código revisado. |
+| **pytest** | Ejecución de pruebas automatizadas e integración continua. |
+| **deepeval** | Framework de evaluación de IA; instalado, pero sin uso directo en el código revisado. |
+| **setuptools** | Proporciona `pkg_resources` en versiones compatibles, utilizado para identificar las versiones instaladas. |
 Usa el código con precaución.
+Si tienes más tablas o secciones de tu proyecto de rediseño en la nube, pásamelas y te las entrego en código Markdown limpio.
 
-Copiar el texto del código en el portapapeles.
+__________________________________________________________________________________________________________________________________________________
 
-#### 4.3. Principios de diseño
+## Ejecución 
 
-La arquitectura se fundamenta en los siguientes principios: 
+<img width="2084" height="1672" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/d2747068-9fa6-4295-a0b5-4a040fd6e487" />
 
-* **Modularidad:** separación lógica de las etapas del pipeline.
-* **Reproducibilidad:** generación controlada de datos y gestión de versiones.
-* **Trazabilidad:** seguimiento del modelo y de las métricas mediante MLflow.
-* **Escalabilidad:** posibilidad de evolucionar hacia servicios independientes.
-* **Automatización:** reducción de actividades manuales de clasificación y monitoreo.
-* **Orientación al negocio:** generación de información accionable.
-* **Responsabilidad:** reconocimiento de los riesgos y limitaciones del modelo.
+__________________________________________________________________________________________________________________________________________________
 
-#### 4.4. Arquitectura objetivo para producción
+## Métricas definidas
 
-Como propuesta de evolución, se plantea incorporar **FastAPI**, **Docker** y **Google Cloud Run** para disponer de un servicio de inferencia independiente. 
+### Calidad del modelo
 
-Esta arquitectura permitiría integrar mecanismos de escalamiento horizontal, observabilidad, seguridad, gestión de... *(texto cortado en el mensaje original)*
+| Métrica | Descripción | Rango |
+| :--- | :--- | :---: |
+| **Accuracy** | Proporción de predicciones correctas respecto al total de registros. | 0–1 |
+| **Precision** | Precisión ponderada de las predicciones por clase. | 0–1 |
+| **Recall** | Capacidad de identificar correctamente los registros de cada clase, ponderada por su frecuencia. | 0–1 |
+| **F1-Score** | Media armónica entre precisión y recall por clase, ponderada por su frecuencia. | 0–1 |
+| **Support** | Número de registros reales pertenecientes a cada clase. | Entero |
+
+### Rendimiento 
+
+| Métrica | Descripción | Unidad |
+| :--- | :--- | :---: |
+| **Latencia secuencial total** | Tiempo total de procesamiento secuencial de 30 registros. | Segundos |
+| **Latencia secuencial promedio** | Tiempo promedio de inferencia individual. | ms/registro |
+| **Latencia batch total** | Tiempo total de procesamiento de 200 registros mediante lotes de 32. | Segundos |
+| **Latencia batch promedio** | Tiempo total de procesamiento por lotes dividido entre el número de registros. | ms/registro |
+
+### Monitoreo 
+
+| Métrica | Descripción | Unidad |
+| :--- | :--- | :---: |
+| **Volumen total procesado** | Cantidad de comentarios analizados. | Registros |
+| **Total de detractores** | Cantidad de comentarios clasificados como negativos. | Registros |
+| **Tasa de detractores** | Proporción de comentarios clasificados como negativos. | % |
+| **Confianza promedio** | Promedio del score de las predicciones del modelo. | % |
+| **Distribución de detractores por palanca** | Cantidad de comentarios negativos agrupados por categoría de servicio. | Registros |
+| **Palanca crítica** | Categoría que concentra la mayor cantidad de detractores. | Categoría |
+
+_________________________________________________________________________________________________________________________________________________
+
+## Logs 
+
+```BBVA Neto
+
+Librerías importadas con éxito.
+Versión de MLflow: 3.18.0
+
+Dataset expandido exitosamente con 200 registros.
+
+2026/11/28 01:45:33 INFO mlflow.store.db.utils:
+Creating initial MLflow database tables...
+
+2026/11/28 01:45:34 INFO mlflow.store.db.utils:
+Updating database tables
+
+2026/11/28 01:45:38 INFO mlflow.tracking.fluent:
+Experiment with name 'BBVA_Sentiment_Analysis' does not exist.
+Creating a new experiment.
+
+Successfully registered model 'BBVA_Sentiment_Classifier'.
+Created version '1' of model 'BBVA_Sentiment_Classifier'.
+
+Modelo registrado con éxito en MLflow
+Run ID: caeb5f9cce72408c94f9f90324193b77
+
+platform linux -- Python 3.13.18, pytest-8.4.2, pluggy-1.7.0
+cachedir: .pytest_cache
+rootdir: /content
+
+collected 2 items
+
+test_pipeline.py::test_data_integrity   PASSED [ 50%]
+test_pipeline.py::test_model_inference  PASSED [100%]
+```
+
+__________________________________________________________________________________________________________________________________________________
+
+## Practicas MLOPs
+
+| Práctica MLOps | Tecnología | Implementación actual |
+| :--- | :--- | :--- |
+| **Experiment Tracking** | MLflow | Registro de experimentos, parámetros y métricas operativas. |
+| **Model Registry** | MLflow | Registro centralizado del modelo `BBVA_Sentiment_Classifier`. |
+| **Model Versioning** | MLflow | Versionado y recuperación del modelo mediante su identificador. |
+| **Model Packaging** | MLflow PyFunc | Encapsulamiento del modelo RoBERTuito mediante `SentimentModelWrapper`. |
+| **Data Validation** | Pytest, Pandas | Validación de estructura, columnas obligatorias y valores nulos en los textos. |
+| **Automated Testing** | Pytest | Pruebas automatizadas de integridad de datos e inferencia. |
+| **Continuous Integration (CI)** | GitHub Actions | Configuración de pruebas ante eventos `push` y `pull_request`. |
+| **Reproducibility** | `pip`, `requirements.txt` | Registro de versiones de dependencias y generación reproducible de datos mediante `random.seed(42)`. |
+| **Model Evaluation** | Scikit-learn | Evaluación mediante Accuracy, Precision, Recall y F1-Score. |
+| **Model Monitoring** | MLflow, Pandas | Monitoreo de volumen, tasa de detractores y confianza promedio. |
+| **Performance Benchmarking** | NumPy, Time | Comparación de latencia secuencial frente a procesamiento por lotes. |
+
+__________________________________________________________________________________________________________________________________________________
+
+## GitOps
+
+| Práctica | Tecnología | Implementación actual |
+| :--- | :--- | :--- |
+| **Configuration as Code** | YAML | Definición declarativa del workflow `mlops_pipeline.yml`. |
+| **Continuous Integration (CI)** | GitHub Actions | Configuración de la ejecución automática de pruebas. |
+| **Event-Driven Automation** | GitHub Actions | Activación mediante eventos `push` y `pull_request`. |
+| **Repository Checkout** | `actions/checkout@v3` | Recuperación del código fuente del repositorio. |
+| **Environment Automation** | `actions/setup-python@v4` | Configuración automatizada de Python 3.10. |
+
+__________________________________________________________________________________________________________________________________________________
+
+## Integración continua del modelo 
+
+| Componente | Configuración |
+| :--- | :--- |
+| **Herramienta de CI** | GitHub Actions |
+| **Workflow** | `MLOps Sentiment Pipeline CI` |
+| **Archivo de configuración** | `.github/workflows/mlops_pipeline.yml` |
+| **Eventos de activación** | `push` y `pull_request` |
+| **Ramas monitoreadas** | `main` y `master` |
+| **Sistema operativo** | `ubuntu-latest` |
+| **Lenguaje** | Python 3.10 |
+| **Framework de pruebas** | Pytest |
+| **Gestión del modelo** | MLflow |
+| **Backend de seguimiento** | SQLite |
+| **Job** | `build-and-test` |
+| **Caché de dependencias** | `pip` |
+
+_________________________________________________________________________________________________________________________________________________
+
+## Pruebas automatizadas
+
+| Prueba | Tipo | Objetivo |
+| :--- | :--- | :--- |
+| `test_data_integrity()` | Data Testing | Validar la integridad y estructura del dataset. |
+| `test_model_inference()` | Model Testing / Integration Testing | Validar el funcionamiento del modelo registrado en MLflow y sus predicciones. |
+
+__________________________________________________________________________________________________________________________________________________
+
+## Versioandos del modelo 
+
+| Atributo | Valor |
+| :--- | :--- |
+| **Versión** | V1 |
+| **Nombre registrado** | `BBVA_Sentiment_Classifier` |
+| **Modelo base** | `pysentimiento/robertuito-sentiment-analysis` |
+| **Arquitectura** | RoBERTuito (Transformer) |
+| **Framework** | Hugging Face Transformers |
+| **Formato** | MLflow PyFunc |
+| **Artefacto** | `sentiment_model` |
+| **Tipo de modelo** | Preentrenado |
+| **Uso** | Inferencia y pruebas automatizadas |
+| **URI** | `models:/BBVA_Sentiment_Classifier/1` |
+
+__________________________________________________________________________________________________________________________________________________
+
+## Etapas del monitoreo del modelo
+
+| Etapa | Proceso | Tecnología |
+| :---: | :--- | :--- |
+| **1** | Recuperación de la versión 1 del modelo. | MLflow Model Registry |
+| **2** | Procesamiento de comentarios de clientes. | RoBERTuito |
+| **3** | Consolidación de sentimientos y puntuaciones de confianza. | Pandas |
+| **4** | Cálculo de indicadores operativos. | Python |
+| **5** | Registro de métricas de monitoreo. | MLflow Tracking |
+| **6** | Identificación de palancas detractoras. | Pandas |
+| **7** | Generación de alertas y recomendaciones. | Reglas de negocio |
+| **8** | Auditoría de disparidades por sucursal. | Pandas y NumPy |
+
+__________________________________________________________________________________________________________________________________________________
+
+## Modelo de auditoria implementado 
+
+| Etapa | Proceso | Herramienta |
+| :---: | :--- | :--- |
+| **1** | Consolidación de predicciones del modelo. | Pandas |
+| **2** | Cálculo de métricas operativas. | Python |
+| **3** | Registro de métricas de auditoría. | MLflow |
+| **4** | Extracción de sucursales desde los comentarios. | Python |
+| **5** | Agrupación de registros por sucursal. | Pandas |
+| **6** | Cálculo de tasas de negatividad. | Pandas |
+| **7** | Evaluación del ratio de disparidad. | Python |
+| **8** | Validación del umbral de equidad. | Reglas de negocio |
+| **9** | Generación de alertas y recomendaciones. | Python |
+
+__________________________________________________________________________________________________________________________________________________
+
+## Optimización del sistema 
+
+| Estrategia | Tecnología | Objetivo |
+| :--- | :--- | :--- |
+| **Batch Inference** | Hugging Face Transformers | Procesar múltiples registros por lotes. |
+| **Latency Benchmarking** | Time y NumPy | Comparar el rendimiento secuencial frente al procesamiento por lotes. |
+| **Pretrained Model Reuse** | RoBERTuito | Aprovechar un modelo preentrenado sin incurrir en entrenamiento propio. |
+| **Model Reusability** | MLflow PyFunc | Facilitar la reutilización del modelo registrado. |
+| **Automated Testing** | Pytest | Automatizar las validaciones funcionales. |
+| **Business Process Optimization** | Python y Pandas | Priorizar acciones correctivas a partir de comentarios negativos. |
+
+
