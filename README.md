@@ -318,4 +318,44 @@ ________________________________________________________________________________
 | **Automated Testing** | Pytest | Automatizar las validaciones funcionales. |
 | **Business Process Optimization** | Python y Pandas | Priorizar acciones correctivas a partir de comentarios negativos. |
 
+_________________________________________________________________________________________________________________________________________________
+
+## ConclusiONES
+
+Con el desarrollo del proyecto **BBVA Neto** se logró integrar prácticas de **MLOps** y **GitOps** que facilitaron automatizar las pruebas, versionar el modelo y reducir los tiempos de procesamiento. Contar con esta estructura hizo mucho más sencillo detectar errores a tiempo, vigilar posibles sesgos y tomar decisiones respaldadas por datos reales.
+
+El trabajo también dejó en evidencia lo necesario que es mantener una supervisión continua sobre cualquier sistema de inteligencia artificial, tanto para asegurar su rendimiento como para garantizar un uso responsable. Si bien la solución aún necesita madurar antes de operar en un entorno productivo real, sienta una base firme para escalar hacia lo que demanda la industria. El aprendizaje principal de esta práctica es que el impacto de la IA no depende solo de qué tan bueno sea el modelo, sino de toda la ingeniería y los procesos que lo sostienen para generar valor tangible al negocio y a sus clientes.
+
+__________________________________________________________________________________________________________________________________________________
+
+## Uso de declaratoria de IA 
+
+| Herramienta utilizada | Etapa de la actividad | Prompt utilizado | Resultado obtenido | Validación o modificación realizada por el estudiante |
+| :--- | :--- | :--- | :--- | :--- |
+| **Gemini** | Consulta de información | Deberás seleccionar un proyecto de inteligencia artificial chatbot de servicio al cliente. El objetivo de este chatbot es que todos los colaboradores de BBVA puedan resolver sus dudas sobre procesos operativos, normativas institucionales e incidencias que afectan su operativa diaria. | Asistente inteligente conversacional para colaboradores de BBVA, diseñado como punto único de consulta para resolver dudas sobre procesos operativos, normativa institucional e incidencias que impactan la operación diaria. | Validación de contenido |
+| **ChatGPT** | Creación de mapas MIRO | Crea un mapa MIRO con la información | Creación de imágenes | Validación |
+| **ChatGPT** | Creación de imágenes | Creación de imágenes y mapas de flujo | Creación de imágenes y mapas de flujo | Validación |
+| **ChatGPT** | Creación de PPT | Creación de PPT con uso de IA | Creación de PPT | Validación |
+| **ChatGPT** | Revisión | Simulación de revisión y retroalimentación del proyecto. | Revisión | Revisión |
+
+
+
+_________________________________________________________________________________________________________________________________________________
+
+## Referencias
+
+* Abu, M., Indra, N., Rahman, A., Sapiee, N., y Ahmad, I. (2019). *A study on Image Classification based on Deep Learning and Tensorflow*. International Journal of Engineering Research and Technology, 12(4), 563–569. Recuperado de [https://www.ripublication.com/irph/ijert19/ijertv12n4_16.pdf](https://www.ripublication.com/irph/ijert19/ijertv12n4_16.pdf)
+* BBVA México. (2026). *El banco número uno* (recuperado el 31 de mayo de 2026). Recuperado de [https://www.bbva.mx/](https://www.bbva.mx/)
+* Brownlee, J. (2019). *How to Classify Photos of Dogs and Cats (with 97% accuracy)*. Recuperado de [https://machinelearningmastery.com/how-to-develop-a-convolutional-neural-network-to-classify-photos-of-dogs-and-cats/](https://machinelearningmastery.com/how-to-develop-a-convolutional-neural-network-to-classify-photos-of-dogs-and-cats/)
+* Cazarez. (2026). *Riesgos y beneficios en proyectos de IA* (recuperado el 13 de septiembre de 2026).
+* Google. (2025). *Google Suite* (recuperado el 15 de junio de 2025). Recuperado de [https://www.google.com/search?q=historia+Google](https://www.google.com/search?q=historia+Google)
+* Interactive Chaos. (2024). *El sistema nervioso* (recuperado el 15 de mayo de 2026). Recuperado de [https://interactivechaos.com/en/node/2268](https://interactivechaos.com/en/node/2268)
+* Navarra. (2025). *Neurona biológica y artificial* (recuperado el 15 de mayo de 2026). Recuperado de [https://www.cun.es/diccionario-medico/terminos/neurona](https://www.cun.es/diccionario-medico/terminos/neurona)
+* Pino Diez, R. (2022). *Introducción a la Inteligencia Artificial*. Madrid: Oviedo Publicaciones.
+* Rouhiainen, L. (2017). *Inteligencia Artificial: 101 cosas que debes saber hoy sobre nuestro futuro*. Madrid: Alienta Editorial.
+* SA. (2025). *Inteligencia artificial: definición, historia, usos, peligros* (recuperado el 15 de mayo de 2026). Recuperado de [https://datascientest.com/es/inteligencia-artificial-definicion](https://datascientest.com/es/inteligencia-artificial-definicion)
+* Sossa Azuela, H. (2021). *Inteligencia Artificial aplicada*. México: Marcombo.
+* TensorFlow. (s.f.). *Clasificación de imágenes*. Recuperado de [https://www.tensorflow.org/tutorials/images/classification](https://www.tensorflow.org/tutorials/images/classification)
+
+
 
